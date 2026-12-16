@@ -1,4 +1,4 @@
-import { SURAHS } from '../data/surahs'
+import { SURAHS } from '../data/surahs.ts'
 
 export type Verse = {
   surah: number
@@ -27,23 +27,48 @@ function loadSurah(n: number): Promise<SurahRows> {
   return p
 }
 
-function locate(globalIndex: number) {
+export function locate(globalIndex: number) {
   let rest = ((globalIndex % TOTAL_VERSES) + TOTAL_VERSES) % TOTAL_VERSES
   for (const s of SURAHS) {
-    if (rest < s.count) return { surah: s.n, name: s.name, ayah: rest + 1, rows: s }
+    if (rest < s.count) return { surah: s.n, name: s.name, ayah: rest + 1 }
     rest -= s.count
   }
   throw new Error('index out of range')
 }
 
-export async function getDeck(start: number, count = 10): Promise<Verse[]> {
-  const refs = Array.from({ length: count }, (_, i) => locate(start + i))
-  const surahIds = [...new Set(refs.map((r) => r.surah))]
+export function pickDeck(
+  read: number[],
+  count = 10,
+  rng: () => number = Math.random,
+): number[] {
+  const seen = new Set(read)
+  const pool: number[] = []
+  for (let i = 0; i < TOTAL_VERSES; i++) if (!seen.has(i)) pool.push(i)
+  // once every verse has been read, allow repeats
+  if (pool.length < count) {
+    const extra = new Set(pool)
+    for (let i = 0; i < TOTAL_VERSES && pool.length < count; i++) {
+      if (!extra.has(i)) {
+        pool.push(i)
+        extra.add(i)
+      }
+    }
+  }
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return pool.slice(0, count)
+}
+
+export async function getDeckByRefs(refs: number[]): Promise<Verse[]> {
+  const located = refs.map(locate)
+  const surahIds = [...new Set(located.map((r) => r.surah))]
   const data = new Map<number, SurahRows>()
   await Promise.all(
     surahIds.map(async (id) => data.set(id, await loadSurah(id))),
   )
-  return refs.map((r) => {
+  return located.map((r) => {
     const row = data.get(r.surah)![r.ayah - 1]
     if (!row) throw new Error('missing verse')
     return {

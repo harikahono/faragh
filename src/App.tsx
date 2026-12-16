@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import PWABadge from './PWABadge.tsx'
 import './App.css'
-import { getDeck, TOTAL_VERSES, type Verse } from './lib/quran'
+import { getDeckByRefs, TOTAL_VERSES, type Verse } from './lib/quran'
 import {
   completeDeck,
   exportProgress,
@@ -13,7 +13,7 @@ import {
 const DECK_SIZE = 10
 
 function App() {
-  const [progress, setProgress] = useState<Progress>(() => loadProgress())
+  const [progress, setProgress] = useState<Progress>(() => loadProgress(TOTAL_VERSES))
   const [deck, setDeck] = useState<Verse[] | null>(null)
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -40,13 +40,13 @@ function App() {
     let alive = true
     setError(false)
     setDeck(null)
-    getDeck(progress.pos, DECK_SIZE)
+    getDeckByRefs(progress.deck)
       .then((d) => alive && setDeck(d))
       .catch(() => alive && setError(true))
     return () => {
       alive = false
     }
-  }, [progress.pos, doneToday, attempt])
+  }, [progress.deck, doneToday, attempt])
 
   const advance = useCallback(() => {
     if (!deck) return
@@ -54,7 +54,7 @@ function App() {
     if (next < DECK_SIZE) {
       setProgress((p) => ({ ...p, done: next }))
     } else {
-      setProgress((p) => completeDeck(p, TOTAL_VERSES))
+      setProgress((p) => completeDeck(p))
     }
   }, [deck, progress.done])
 
@@ -66,7 +66,7 @@ function App() {
           <p className="closing">
             {progress.streak} hari beruntun · {progress.totalDays} malam selesai
           </p>
-          <p className="hint">Besok lanjut dari ayat berikutnya. Sampai jumpa.</p>
+          <p className="hint">Besok 10 ayat baru. Sampai jumpa.</p>
           <button className="link" onClick={exportProgress}>
             Simpan data (export)
           </button>
@@ -103,7 +103,7 @@ function App() {
       </div>
 
       {progress.totalDays === 0 && progress.done === 0 && (
-        <p className="intro">Sepuluh ayat berurutan, satu per layar. Tekan Lanjut untuk melanjutkan bacaan.</p>
+        <p className="intro">Sepuluh ayat pilihan, satu per layar. Tekan Lanjut untuk melanjutkan bacaan.</p>
       )}
 
       {error && (
