@@ -40,7 +40,7 @@ Ukuran: brand 1.5rem, judul selesai `clamp(1.9rem, 7vw, 2.6rem)`, Arab `clamp(2.
 - **Advance** — tombol 100% lebar, border 1px ochre, panah SVG stroke 1.4, label berubah di ayat ke-10.
 - **State** — `role="status"` saat menyiapkan, `role="alert"` saat gagal; judul + sebab + tombol "Coba lagi" yang nyebut pemulihan.
 - **Penutup malam** — judul display, aturan pendek 48px, satu baris angka, tombol "Lihat riwayat". Tanpa kicker/eyebrow, tanpa stat-card, tanpa konfeti.
-- **Riwayat** — judul display, ringkasan `n ayat terbaca`, daftar per surah dengan `n/total` dan nomor ayat, state kosong, serta "Unduh cadangan" + caption penjelas di bawah aturan. Tanpa kata "json" di UI.
+- **Riwayat** — judul display, ringkasan `n ayat terbaca`, daftar per surah dengan `n/total` dan nomor ayat, state kosong, serta "Unduh cadangan" + "Pulihkan cadangan" (input file `.sr-only` di dalam `<label>`) + caption penjelas di bawah aturan. Tanpa kata "json" di UI.
 - **PWABadge** — toast kertas dengan radius 2px dan bayangan offset+blur.
 
 ## Gerak
