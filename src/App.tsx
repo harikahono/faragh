@@ -88,7 +88,7 @@ function App() {
         </span>
       </header>
 
-      <div className="folio" aria-label="Progres bacaan hari ini">
+      <div className="folio" role="group" aria-label="Progres bacaan hari ini">
         <span className="folio-label">
           {progress.totalDays === 0 && progress.done === 0 ? 'Malam pertama' : 'Malam ini'}
         </span>
@@ -107,7 +107,7 @@ function App() {
       )}
 
       {error && (
-        <section className="state">
+        <section className="state" role="alert">
           <h2>{online ? 'Gagal memuat ayat' : 'Sedang tanpa koneksi'}</h2>
           <p>
             {online
@@ -121,7 +121,7 @@ function App() {
       )}
 
       {!error && !deck && (
-        <section className="state">
+        <section className="state" role="status">
           <p>Menyiapkan ayat…</p>
           <span className="state-mark" aria-hidden="true" />
         </section>
