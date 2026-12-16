@@ -17,8 +17,19 @@ function App() {
   const [deck, setDeck] = useState<Verse[] | null>(null)
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [online, setOnline] = useState(() => navigator.onLine)
 
   const doneToday = progress.lastDay === progress.day
+
+  useEffect(() => {
+    const sync = () => setOnline(navigator.onLine)
+    window.addEventListener('online', sync)
+    window.addEventListener('offline', sync)
+    return () => {
+      window.removeEventListener('online', sync)
+      window.removeEventListener('offline', sync)
+    }
+  }, [])
 
   useEffect(() => {
     saveProgress(progress)
@@ -71,11 +82,16 @@ function App() {
     <main className="app">
       <header className="masthead">
         <span className="brand">Faragh</span>
-        <span className="chip">{progress.streak > 0 ? `${progress.streak} hari beruntun` : 'Mulai malam ini'}</span>
+        <span className="chip">
+          {!online && 'Offline · '}
+          {progress.streak > 0 ? `${progress.streak} hari beruntun` : 'Mulai malam ini'}
+        </span>
       </header>
 
       <div className="folio" aria-label="Progres bacaan hari ini">
-        <span className="folio-label">Malam ini</span>
+        <span className="folio-label">
+          {progress.totalDays === 0 && progress.done === 0 ? 'Malam pertama' : 'Malam ini'}
+        </span>
         <ol className="tally" aria-hidden="true">
           {Array.from({ length: DECK_SIZE }, (_, i) => (
             <li key={i} className={i < progress.done ? 'is-done' : undefined} />
@@ -86,16 +102,30 @@ function App() {
         </span>
       </div>
 
+      {progress.totalDays === 0 && progress.done === 0 && (
+        <p className="intro">Sepuluh ayat berurutan, satu per layar. Tekan Lanjut untuk melanjutkan bacaan.</p>
+      )}
+
       {error && (
         <section className="state">
-          <p>Gagal memuat ayat.</p>
+          <h2>{online ? 'Gagal memuat ayat' : 'Sedang tanpa koneksi'}</h2>
+          <p>
+            {online
+              ? 'Data ayat belum bisa diambil. Coba lagi sebentar.'
+              : 'Ayat yang belum tersimpan di perangkat belum bisa dibuka.'}
+          </p>
           <button className="primary" onClick={() => setAttempt((a) => a + 1)}>
             Coba lagi
           </button>
         </section>
       )}
 
-      {!error && !deck && <section className="state">Memuat ayat…</section>}
+      {!error && !deck && (
+        <section className="state">
+          <p>Menyiapkan ayat…</p>
+          <span className="state-mark" aria-hidden="true" />
+        </section>
+      )}
 
       {verse && !error && (
         <>

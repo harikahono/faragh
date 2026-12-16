@@ -156,6 +156,13 @@
   transform: translateX(3px);
 }
 
+.intro {
+  margin: -12px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .state {
   flex: 1;
   display: flex;
@@ -165,6 +172,32 @@
   gap: 16px;
   color: var(--muted);
   text-align: center;
+}
+
+.state h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.state p {
+  margin: 0;
+  max-width: 40ch;
+}
+
+.state-mark {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--line);
+  animation: state-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes state-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.6); }
+  50% { opacity: 1; transform: scaleX(1); background: var(--ochre); }
 }
 
 .primary {
@@ -231,6 +264,7 @@
 @media (prefers-reduced-motion: reduce) {
   .verse,
   .tally li,
+  .state-mark,
   .advance,
   .advance svg {
     animation: none;
