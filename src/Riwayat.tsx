@@ -1,22 +1,5 @@
-import { locate, TOTAL_VERSES } from './lib/quran.ts'
-import { SURAHS } from './data/surahs.ts'
+import { groupBySurah, TOTAL_VERSES } from './lib/quran.ts'
 import { exportProgress } from './lib/progress.ts'
-
-type Group = { surah: number; name: string; total: number; ayahs: number[] }
-
-function groupBySurah(read: number[]): Group[] {
-  const groups = new Map<number, Group>()
-  for (const index of read) {
-    const r = locate(index)
-    let g = groups.get(r.surah)
-    if (!g) {
-      g = { surah: r.surah, name: r.name, total: SURAHS[r.surah - 1].count, ayahs: [] }
-      groups.set(r.surah, g)
-    }
-    g.ayahs.push(r.ayah)
-  }
-  return [...groups.values()].sort((a, b) => a.surah - b.surah)
-}
 
 export default function Riwayat({ read, onBack }: { read: number[]; onBack: () => void }) {
   const groups = groupBySurah(read)

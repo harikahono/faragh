@@ -61,6 +61,22 @@ export function pickDeck(
   return pool.slice(0, count)
 }
 
+export type SurahGroup = { surah: number; name: string; total: number; ayahs: number[] }
+
+export function groupBySurah(read: number[]): SurahGroup[] {
+  const groups = new Map<number, SurahGroup>()
+  for (const index of read) {
+    const r = locate(index)
+    let g = groups.get(r.surah)
+    if (!g) {
+      g = { surah: r.surah, name: r.name, total: SURAHS[r.surah - 1].count, ayahs: [] }
+      groups.set(r.surah, g)
+    }
+    g.ayahs.push(r.ayah)
+  }
+  return [...groups.values()].sort((a, b) => a.surah - b.surah)
+}
+
 export async function getDeckByRefs(refs: number[]): Promise<Verse[]> {
   const located = refs.map(locate)
   const surahIds = [...new Set(located.map((r) => r.surah))]

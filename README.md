@@ -17,6 +17,7 @@ npm test
 ## Isi
 
 - `src/App.tsx` - layar baca (satu ayat per layar) + layar selesai.
+- `src/Riwayat.tsx` - ringkasan ayat terbaca per surah + unduh cadangan.
 - `src/lib/quran.ts` - acak 10 ayat yang belum dibaca, lalu ambil teksnya per surah.
 - `src/lib/progress.ts` - deck malam ini, ayat yang sudah dibaca, streak (1 hari libur dimaafkan), export JSON.
 - `public/data/{1..114}.json` - teks Arab + terjemahan Indonesia per surah, dimuat saat dibutuhkan lalu di-cache service worker.

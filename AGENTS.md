@@ -15,6 +15,7 @@ npm test         # node --test src/lib/*.test.ts
 ## Structure
 
 - `src/App.tsx` - layar baca (1 ayat/layar) + layar selesai. State lokal di sini, tanpa state library.
+- `src/Riwayat.tsx` - layar riwayat (ringkasan per surah) + unduh cadangan.
 - `src/lib/quran.ts` - acak 10 ayat (utamakan yang belum dibaca), ambil teks per index; fetch `/data/{surah}.json` per surah, di-cache di Map.
 - `src/lib/progress.ts` - deck, ayat terbaca, streak, export. Key localStorage `faragh.v2` (naikkan versi kalau shape berubah); migrasi dari `faragh.v1`.
 - `src/data/surahs.ts` - daftar 114 surah + jumlah ayat (jangan diedit manual).

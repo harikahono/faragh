@@ -34,12 +34,13 @@ Ukuran: brand 1.5rem, judul selesai `clamp(1.9rem, 7vw, 2.6rem)`, Arab `clamp(2.
 
 ## Komponen
 
-- **Masthead** — nama di display serif, status di sans kecil. Status diawali `Offline · ` saat tanpa koneksi.
+- **Masthead** — nama di display serif, status di sans kecil, ikon riwayat (tiga aturan) dengan `aria-label`. `Offline ·` warna ochre saat tanpa koneksi.
 - **Folio** — `role="group"` berisi label malam, 10 tanda `1px` (`<ol>` tersembunyi dari AT), dan hitungan `n/10`. Tanda selesai naik jadi `3px --ochre`. Bukan progress bar.
 - **Verse** — dateline, Arab, terjemahan. Animasi masuk `420ms cubic-bezier(0.16, 1, 0.3, 1)` dengan blur + translate, di-key oleh `surah:ayah`.
 - **Advance** — tombol 100% lebar, border 1px ochre, panah SVG stroke 1.4, label berubah di ayat ke-10.
 - **State** — `role="status"` saat menyiapkan, `role="alert"` saat gagal; judul + sebab + tombol "Coba lagi" yang nyebut pemulihan.
-- **Penutup malam** — judul display, aturan pendek 48px, satu baris angka, tautan export sunyi. Tanpa kicker/eyebrow, tanpa stat-card, tanpa konfeti.
+- **Penutup malam** — judul display, aturan pendek 48px, satu baris angka, tombol "Lihat riwayat". Tanpa kicker/eyebrow, tanpa stat-card, tanpa konfeti.
+- **Riwayat** — judul display, ringkasan `n ayat terbaca`, daftar per surah dengan `n/total` dan nomor ayat, state kosong, serta "Unduh cadangan" + caption penjelas di bawah aturan. Tanpa kata "json" di UI.
 - **PWABadge** — toast kertas dengan radius 2px dan bayangan offset+blur.
 
 ## Gerak
@@ -48,4 +49,4 @@ Satu momen: masuknya ayat. Lainnya cuma transisi state (200–300ms). `@media (p
 
 ## Batas
 
-Copy UI dan komentar bahasa Indonesia, nada netral tanpa klaim agama. Tanpa UI kit, Tailwind, state library, router, dependency baru. Local-first: progres cuma di `localStorage` dengan export.
+Copy UI dan komentar bahasa Indonesia, nada netral tanpa klaim agama. Tanpa UI kit, Tailwind, state library, router, dependency baru. Local-first: progres cuma di `localStorage` (`faragh.v2`) dengan "Unduh cadangan"; deck malam tersimpan supaya reload tidak mengacak ulang.
