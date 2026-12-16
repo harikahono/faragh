@@ -17,11 +17,6 @@
     color: var(--ink);
     box-shadow: 0 6px 24px rgba(42, 36, 29, 0.18);
 }
-.PWABadge-toast-buttons {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-}
 .PWABadge-toast-button {
     border: 1px solid var(--line);
     background: var(--paper-soft);
