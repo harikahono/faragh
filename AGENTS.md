@@ -1,0 +1,34 @@
+# AGENTS.md
+
+Faragh - PWA baca 10 ayat Al-Quran tiap malam. Ringan, local-first, tanpa akun/backend.
+
+## Commands
+
+```bash
+npm run dev      # vite dev server
+npm run build    # tsc -b && vite build
+npm run preview  # serve dist (tes PWA/SW di sini, bukan di dev)
+npm run lint
+npm test         # node --test src/lib/*.test.ts
+```
+
+## Structure
+
+- `src/App.tsx` - layar baca (1 ayat/layar) + layar selesai. State lokal di sini, tanpa state library.
+- `src/lib/quran.ts` - ambil 10 ayat berurutan; fetch `/data/{surah}.json` per surah, di-cache di Map.
+- `src/lib/progress.ts` - posisi, streak, export. Key localStorage `faragh.v1` (naikkan versi kalau shape berubah).
+- `src/data/surahs.ts` - daftar 114 surah + jumlah ayat (jangan diedit manual).
+- `public/data/{1..114}.json` - `[arabic, translation][]` per surah.
+- `src/PWABadge.tsx` - toast update/offline.
+- `src/claims-sw.ts`, `src/prompt-sw.ts` - leftover template, tidak dipakai (mode `generateSW`).
+
+## Rules
+
+- **Jangan ubah teks Arab** di `public/data/`. Boleh strip BOM/basmalah berlebih saat generating, bukan saat render.
+- **Ringan itu fitur.** Tanpa audio, tanpa UI kit, tanpa Tailwind, tanpa state library, tanpa router. Tanya dulu sebelum nambah dependency.
+- **Local-first.** Tanpa login, tanpa server, tanpa global counter. Data user cuma di localStorage; sediakan export.
+- **Streak forgiving.** 1 hari libur dimaafkan, gap >2 hari reset. Jangan tambah notifikasi yang bikin cemas.
+- **PWA**: `registerType: 'prompt'` (jangan `autoUpdate`). Cache: navigasi NetworkFirst, asset hashed CacheFirst, `/data/*.json` StaleWhileRevalidate. Jangan CacheFirst HTML.
+- **iOS**: storage tab Safari bisa dihapus setelah 7 hari tanpa interaksi; Home Screen app bebas. Jangan jadikan localStorage satu-satunya salinan jangka panjang.
+- Copy UI dan komentar pakai bahasa Indonesia, nada netral (tanpa klaim agama).
+- Test baru untuk logika non-trivial di `src/lib/*.test.ts` (node:test, tanpa framework).
