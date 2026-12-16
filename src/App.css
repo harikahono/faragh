@@ -30,6 +30,94 @@
   color: var(--muted);
 }
 
+.masthead-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.offline-dot {
+  font-size: 0.8rem;
+  color: var(--ochre);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+
+.icon-button:hover {
+  color: var(--ochre);
+}
+
+.riwayat-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.riwayat-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.riwayat-summary {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ochre);
+  font-variant-numeric: tabular-nums;
+}
+
+.surah-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.surah-row {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.surah-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.surah-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.surah-count {
+  font-size: 0.85rem;
+  color: var(--ochre);
+  font-variant-numeric: tabular-nums;
+}
+
+.ayah-list {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .folio {
   display: flex;
   align-items: center;
@@ -265,6 +353,7 @@
   .verse,
   .tally li,
   .state-mark,
+  .icon-button,
   .advance,
   .advance svg {
     animation: none;
