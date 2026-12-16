@@ -9,6 +9,12 @@ export type Prefs = {
 const KEY = 'faragh.prefs'
 const ANCHORS = new Set(['isya', 'tidur', 'pagi'])
 
+export const ANCHOR_OPTIONS: { value: Exclude<Anchor, null>; label: string }[] = [
+  { value: 'isya', label: 'Setelah Isya' },
+  { value: 'tidur', label: 'Sebelum tidur' },
+  { value: 'pagi', label: 'Pagi' },
+]
+
 export const ANCHOR_HINT: Record<string, string> = {
   isya: 'besok setelah Isya',
   tidur: 'besok sebelum tidur',

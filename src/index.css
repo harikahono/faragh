@@ -35,6 +35,18 @@
   accent-color: var(--ochre);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1814;
+    --paper-soft: #27221c;
+    --ink: #ece3d1;
+    --muted: #a89a85;
+    --ochre: #c99a5b;
+    --line: #3a332a;
+    color-scheme: dark;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

@@ -8,7 +8,9 @@ import { getDeckByRefs, TOTAL_VERSES, type Verse } from './lib/quran'
 import {
   advanceProgress,
   DECK_SIZE,
+  emptyProgress,
   loadProgress,
+  rollDay,
   saveProgress,
   type Progress,
 } from './lib/progress'
@@ -52,6 +54,15 @@ function App() {
   }, [])
 
   useEffect(() => {
+    // app left open past midnight: roll the deck when the tab comes back
+    const refresh = () => {
+      if (document.visibilityState === 'visible') setProgress((p) => rollDay(p))
+    }
+    document.addEventListener('visibilitychange', refresh)
+    return () => document.removeEventListener('visibilitychange', refresh)
+  }, [])
+
+  useEffect(() => {
     saveProgress(progress)
   }, [progress])
 
@@ -87,6 +98,28 @@ function App() {
     else setView('baca')
   }, [])
 
+  const resetProgress = useCallback(() => {
+    if (!window.confirm('Hapus semua progres bacaan? Tindakan ini tidak bisa dibatalkan.')) return
+    setProgress(emptyProgress())
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (view === 'riwayat') {
+        if (e.key === 'Escape') closeRiwayat()
+        return
+      }
+      if (!prefs.onboarded || doneToday) return
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (e.key === ' ' && (e.target as HTMLElement | null)?.tagName === 'BUTTON') return
+        e.preventDefault()
+        advance()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [view, prefs.onboarded, doneToday, advance, closeRiwayat])
+
   function finishOnboarding(anchor: Anchor) {
     setPrefs((p) => ({ ...p, onboarded: true, anchor }))
   }
@@ -99,7 +132,10 @@ function App() {
     return (
       <Riwayat
         progress={progress}
+        anchor={prefs.anchor}
+        onAnchor={(anchor) => setPrefs((p) => ({ ...p, anchor }))}
         onRestore={setProgress}
+        onReset={resetProgress}
         onBack={closeRiwayat}
       />
     )
@@ -193,15 +229,17 @@ function App() {
 
       {verse && !error && (
         <>
-          <article className="verse" key={`${verse.surah}:${verse.ayah}`}>
-            <p className="dateline">
-              {verse.surahName} · ayat {verse.ayah}
-            </p>
-            <p className="arabic" lang="ar" dir="rtl">
-              {verse.arabic}
-            </p>
-            <p className="translation">{verse.translation}</p>
-          </article>
+          <div className="verse-wrap" aria-live="polite" aria-atomic="true">
+            <article className="verse" key={`${verse.surah}:${verse.ayah}`}>
+              <p className="dateline">
+                {verse.surahName} · ayat {verse.ayah}
+              </p>
+              <p className="arabic" lang="ar" dir="rtl">
+                {verse.arabic}
+              </p>
+              <p className="translation">{verse.translation}</p>
+            </article>
+          </div>
           <button className="advance" onClick={advance}>
             <span>{progress.done + 1 < DECK_SIZE ? 'Lanjut' : 'Selesaikan 10 ayat'}</span>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

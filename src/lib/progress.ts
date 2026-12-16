@@ -87,15 +87,18 @@ function readLegacy(total: number, today: string, rng: () => number): Progress {
   return emptyProgress(today, rng)
 }
 
-function repair(p: Progress, rng: () => number): Progress {
+export function rollDay(p: Progress, rng: () => number = Math.random): Progress {
   const today = dateStr()
+  if (p.day === today) return p
+  // new day: yesterday's half-read deck is discarded, fresh unread verses are rolled
+  return { ...p, day: today, done: 0, deck: pickDeck(p.read, DECK_SIZE, rng) }
+}
+
+function repair(p: Progress, rng: () => number): Progress {
+  p = rollDay(p, rng)
   // a fresh deck must be unread; read verses in the already-done prefix are expected
   if (p.deck.length !== DECK_SIZE || p.deck.some((v, i) => i >= p.done && p.read.includes(v))) {
     p = { ...p, deck: pickDeck(p.read, DECK_SIZE, rng) }
-  }
-  if (p.day !== today) {
-    // new day: yesterday's half-read deck is discarded, fresh unread verses are rolled
-    p = { ...p, day: today, done: 0, deck: pickDeck(p.read, DECK_SIZE, rng) }
   }
   return p
 }

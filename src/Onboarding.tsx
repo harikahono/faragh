@@ -1,10 +1,4 @@
-import type { Anchor } from './lib/prefs.ts'
-
-const OPTIONS: { value: Exclude<Anchor, null>; label: string }[] = [
-  { value: 'isya', label: 'Setelah Isya' },
-  { value: 'tidur', label: 'Sebelum tidur' },
-  { value: 'pagi', label: 'Pagi' },
-]
+import { ANCHOR_OPTIONS, type Anchor } from './lib/prefs.ts'
 
 export default function Onboarding({ onDone }: { onDone: (anchor: Anchor) => void }) {
   return (
@@ -19,7 +13,7 @@ export default function Onboarding({ onDone }: { onDone: (anchor: Anchor) => voi
         </p>
         <p className="onboarding-question">Kapan biasanya kamu buka?</p>
         <div className="pilihan">
-          {OPTIONS.map((o) => (
+          {ANCHOR_OPTIONS.map((o) => (
             <button key={o.value} className="choice" onClick={() => onDone(o.value)}>
               {o.label}
             </button>

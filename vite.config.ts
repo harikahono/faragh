@@ -10,7 +10,7 @@ export default defineConfig({
       strategies: 'generateSW',
       registerType: 'prompt',
       injectRegister: false,
-      pwaAssets: { disabled: false, config: true, htmlPreset: '2023', overrideManifestIcons: true },
+      pwaAssets: { disabled: false, config: true, htmlPreset: '2023', overrideManifestIcons: true, injectThemeColor: false },
       manifest: {
         name: 'Faragh',
         short_name: 'Faragh',

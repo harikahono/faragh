@@ -5,14 +5,18 @@ import {
   importProgress,
   type Progress,
 } from './lib/progress.ts'
+import { ANCHOR_OPTIONS, type Anchor } from './lib/prefs.ts'
 
 type Props = {
   progress: Progress
+  anchor: Anchor
+  onAnchor: (anchor: Anchor) => void
   onRestore: (p: Progress) => void
+  onReset: () => void
   onBack: () => void
 }
 
-export default function Riwayat({ progress, onRestore, onBack }: Props) {
+export default function Riwayat({ progress, anchor, onAnchor, onRestore, onReset, onBack }: Props) {
   const { read } = progress
   const groups = useMemo(() => groupBySurah(read), [read])
   const [note, setNote] = useState<string | null>(null)
@@ -67,6 +71,27 @@ export default function Riwayat({ progress, onRestore, onBack }: Props) {
           ))}
         </ol>
       )}
+
+      <section className="pengaturan">
+        <p className="hint">Waktu buka</p>
+        <div className="pilihan-inline">
+          {ANCHOR_OPTIONS.map((o) => (
+            <button
+              key={o.value}
+              className={anchor === o.value ? 'chip-button is-active' : 'chip-button'}
+              aria-pressed={anchor === o.value}
+              onClick={() => onAnchor(o.value)}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+        {(read.length > 0 || progress.totalDays > 0) && (
+          <button className="link" onClick={onReset}>
+            Hapus semua progres
+          </button>
+        )}
+      </section>
 
       <section className="cadangan">
         <div className="cadangan-actions">

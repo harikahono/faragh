@@ -6,6 +6,7 @@ import {
   DECK_SIZE,
   importProgress,
   loadProgress,
+  rollDay,
   saveProgress,
   type Progress,
 } from './progress.ts'
@@ -96,6 +97,19 @@ test('loadProgress keeps the same-day deck, drops a stale night', () => {
   assert.equal(next.done, 0)
   assert.equal(next.deck.length, DECK_SIZE)
   assert.equal(next.deck.some((v) => deck.slice(0, 3).includes(v)), false)
+})
+
+test('rollDay keeps same-day progress and rolls a fresh deck on a new day', () => {
+  const today = dateStr()
+  const same = { ...base(), day: today, done: 4, read: [0, 1, 2, 3] }
+  assert.equal(rollDay(same, rng), same)
+
+  const next = rollDay({ ...same, day: '2020-01-01' }, rng)
+  assert.equal(next.day, today)
+  assert.equal(next.done, 0)
+  assert.deepEqual(next.read, [0, 1, 2, 3])
+  assert.equal(next.deck.length, DECK_SIZE)
+  assert.equal(next.deck.some((v) => next.read.includes(v)), false)
 })
 
 test('loadProgress migrates faragh.v1 and keeps streak', () => {

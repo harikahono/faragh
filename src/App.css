@@ -164,6 +164,12 @@
   white-space: nowrap;
 }
 
+.verse-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .verse {
   flex: 1;
   display: flex;
@@ -364,6 +370,38 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.pengaturan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.pilihan-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.chip-button.is-active {
+  border-color: var(--ochre);
+  color: var(--ochre);
 }
 
 .cadangan-actions {

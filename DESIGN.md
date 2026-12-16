@@ -15,6 +15,19 @@ World: **editorial hangat**. Ground kertas, bukan layar. Satu ayat per halaman, 
 
 `color-scheme: light`, `caret-color`, `accent-color`, `::selection`, dan `:focus-visible` ditema dari palet ini. Kontras minimum 4.5:1 untuk teks biasa.
 
+Mode gelap ikut `prefers-color-scheme: dark` (semua token di-override di `@media`):
+
+| Peran | Terang | Gelap |
+|---|---|---|
+| `--paper` | `#f5f0e4` | `#1c1814` |
+| `--paper-soft` | `#ece3d1` | `#27221c` |
+| `--ink` | `#2a241d` (13.49:1) | `#ece3d1` (13.84:1) |
+| `--muted` | `#6f6353` (5.15:1) | `#a89a85` (6.41:1) |
+| `--ochre` | `#8c6637` (4.54:1) | `#c99a5b` (6.94:1) |
+| `--line` | `#d9cfbb` | `#3a332a` |
+
+`theme-color` ada dua di `index.html` (media light/dark); manifest tetap `#f5f0e4`.
+
 ## Tipografi
 
 | Peran | Face | Sumber |
@@ -41,7 +54,8 @@ Ukuran: brand 1.5rem, judul selesai `clamp(1.9rem, 7vw, 2.6rem)`, Arab `clamp(2.
 - **Advance** — tombol 100% lebar, border 1px ochre, panah SVG stroke 1.4, label berubah di ayat ke-10.
 - **State** — `role="status"` saat menyiapkan, `role="alert"` saat gagal; judul + sebab + tombol "Coba lagi" yang nyebut pemulihan.
 - **Penutup malam** — judul display, aturan pendek 48px, satu baris angka, tombol "Lihat riwayat", hint "Sampai jumpa + anchor". Kartu `Pasang` (tombol install custom atau tip Share iOS, ada Tutup) di bawahnya, cuma setelah malam selesai dan sebelum di-dismiss. Tanpa kicker/eyebrow, tanpa stat-card, tanpa konfeti.
-- **Riwayat** — judul display, ringkasan `n ayat terbaca`, daftar per surah dengan `n/total` dan nomor ayat, state kosong, serta "Unduh cadangan" + "Pulihkan cadangan" (input file `.sr-only` di dalam `<label>`) + caption penjelas di bawah aturan. Tanpa kata "json" di UI.
+- **Riwayat** — judul display, ringkasan `n ayat terbaca`, daftar per surah dengan `n/total` dan nomor ayat, state kosong, section "Waktu buka" (chip 44px, `aria-pressed`) + "Hapus semua progres" (konfirmasi), serta "Unduh cadangan" + "Pulihkan cadangan" (input file `.sr-only` di dalam `<label>`) + caption penjelas di bawah aturan. Tanpa kata "json" di UI.
+- **Keyboard** — `→`/space = Lanjut (kecuali fokus di tombol), `Esc` = tutup Riwayat. Ayat dibungkus `aria-live="polite"` yang stabil supaya pergantian ayat diumumkan.
 - **PWABadge** — toast kertas dengan radius 2px dan bayangan offset+blur.
 
 ## Gerak
