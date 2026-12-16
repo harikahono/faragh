@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'Faragh',
         description: 'Luangkan sepuluh ayat. Baca 10 ayat Al-Quran tiap malam. Ringan, offline, tanpa akun.',
         lang: 'id',
-        theme_color: '#0b1020',
-        background_color: '#0b1020',
+        theme_color: '#f5f0e4',
+        background_color: '#f5f0e4',
         display: 'standalone',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
@@ -27,7 +27,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         runtimeCaching: [

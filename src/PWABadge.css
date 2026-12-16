@@ -10,12 +10,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border: 1px solid #26304d;
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
     z-index: 10;
-    background-color: #131a30;
-    color: #eef1f8;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    background-color: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 6px 24px rgba(42, 36, 29, 0.18);
 }
 .PWABadge-toast-buttons {
     display: flex;
@@ -23,11 +23,11 @@
     flex-shrink: 0;
 }
 .PWABadge-toast-button {
-    border: 1px solid #26304d;
-    background: #0b1020;
-    color: #eef1f8;
+    border: 1px solid var(--line);
+    background: var(--paper-soft);
+    color: var(--ink);
     margin-right: 0;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 6px 10px;
     font-size: 0.85rem;
 }

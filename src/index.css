@@ -1,17 +1,38 @@
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/amiri-arabic-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/noto-serif-display-latin-var.woff2') format('woff2');
+}
+
 :root {
-  --bg: #0b1020;
-  --bg-soft: #131a30;
-  --line: #26304d;
-  --text: #eef1f8;
-  --muted: #9aa4bf;
-  --gold: #e8c37a;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --paper: #f5f0e4;
+  --paper-soft: #ece3d1;
+  --ink: #2a241d;
+  --muted: #6f6353;
+  --ochre: #8c6637;
+  --line: #d9cfbb;
+  --font-display: 'Noto Serif Display', Georgia, serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-family: var(--font-ui);
   line-height: 1.5;
-  color: var(--text);
-  background: var(--bg);
-  color-scheme: dark;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--ochre);
+  accent-color: var(--ochre);
 }
 
 * {
@@ -22,13 +43,23 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--bg);
+  background: var(--paper);
 }
 
 button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+::selection {
+  background: var(--ochre);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
 }
 
 #root {
