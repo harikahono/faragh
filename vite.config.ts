@@ -28,9 +28,20 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // navigations go NetworkFirst; precached index.html is only the offline fallback
+        navigateFallback: undefined,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'pages',
+              networkTimeoutSeconds: 4,
+              precacheFallback: { fallbackURL: 'index.html' },
+            },
+          },
           {
             urlPattern: /\/data\/\d+\.json$/,
             handler: 'StaleWhileRevalidate',
@@ -40,11 +51,6 @@ export default defineConfig({
             },
           },
         ],
-      },
-      devOptions: {
-        enabled: false,
-        navigateFallback: 'index.html',
-        suppressWarnings: true,
       },
     }),
   ],
