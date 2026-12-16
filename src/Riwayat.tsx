@@ -1,8 +1,34 @@
+import { useMemo, useState, type ChangeEvent } from 'react'
 import { groupBySurah, TOTAL_VERSES } from './lib/quran.ts'
-import { exportProgress } from './lib/progress.ts'
+import {
+  exportProgress,
+  importProgress,
+  type Progress,
+} from './lib/progress.ts'
 
-export default function Riwayat({ read, onBack }: { read: number[]; onBack: () => void }) {
-  const groups = groupBySurah(read)
+type Props = {
+  progress: Progress
+  onRestore: (p: Progress) => void
+  onBack: () => void
+}
+
+export default function Riwayat({ progress, onRestore, onBack }: Props) {
+  const { read } = progress
+  const groups = useMemo(() => groupBySurah(read), [read])
+  const [note, setNote] = useState<string | null>(null)
+
+  async function restore(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    const p = importProgress(await file.text(), TOTAL_VERSES)
+    if (!p) {
+      setNote('File cadangan tidak dikenali.')
+      return
+    }
+    onRestore(p)
+    setNote(`Cadangan dipulihkan: ${p.read.length} ayat terbaca.`)
+  }
 
   return (
     <main className="app">
@@ -43,10 +69,21 @@ export default function Riwayat({ read, onBack }: { read: number[]; onBack: () =
       )}
 
       <section className="cadangan">
-        <button className="link" onClick={exportProgress}>
-          Unduh cadangan
-        </button>
-        <p className="hint">Simpan salinan progres. Berguna buat pindah HP atau kalau data perangkat kehapus.</p>
+        <div className="cadangan-actions">
+          <button className="link" onClick={() => exportProgress(progress)}>
+            Unduh cadangan
+          </button>
+          <label className="link">
+            Pulihkan cadangan
+            <input className="sr-only" type="file" accept="application/json,.json" onChange={restore} />
+          </label>
+        </div>
+        <p className="hint">Simpan salinan progres ke file, atau pulihkan dari file cadangan.</p>
+        {note && (
+          <p className="hint" role="status">
+            {note}
+          </p>
+        )}
       </section>
     </main>
   )

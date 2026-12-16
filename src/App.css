@@ -347,6 +347,28 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.link:focus-within {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cadangan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
 }
 
 .cadangan {

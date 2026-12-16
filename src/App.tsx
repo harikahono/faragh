@@ -4,13 +4,12 @@ import Riwayat from './Riwayat.tsx'
 import './App.css'
 import { getDeckByRefs, TOTAL_VERSES, type Verse } from './lib/quran'
 import {
-  completeDeck,
+  advanceProgress,
+  DECK_SIZE,
   loadProgress,
   saveProgress,
   type Progress,
 } from './lib/progress'
-
-const DECK_SIZE = 10
 
 function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress(TOTAL_VERSES))
@@ -51,16 +50,17 @@ function App() {
 
   const advance = useCallback(() => {
     if (!deck) return
-    const next = progress.done + 1
-    if (next < DECK_SIZE) {
-      setProgress((p) => ({ ...p, done: next }))
-    } else {
-      setProgress((p) => completeDeck(p))
-    }
-  }, [deck, progress.done])
+    setProgress(advanceProgress)
+  }, [deck])
 
   if (view === 'riwayat') {
-    return <Riwayat read={progress.read} onBack={() => setView('baca')} />
+    return (
+      <Riwayat
+        progress={progress}
+        onRestore={setProgress}
+        onBack={() => setView('baca')}
+      />
+    )
   }
 
   if (doneToday) {
