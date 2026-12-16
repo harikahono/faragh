@@ -1,5 +1,6 @@
 import { locate, TOTAL_VERSES } from './lib/quran.ts'
 import { SURAHS } from './data/surahs.ts'
+import { exportProgress } from './lib/progress.ts'
 
 type Group = { surah: number; name: string; total: number; ayahs: number[] }
 
@@ -57,6 +58,13 @@ export default function Riwayat({ read, onBack }: { read: number[]; onBack: () =
           ))}
         </ol>
       )}
+
+      <section className="cadangan">
+        <button className="link" onClick={exportProgress}>
+          Unduh cadangan
+        </button>
+        <p className="hint">Simpan salinan progres. Berguna buat pindah HP atau kalau data perangkat kehapus.</p>
+      </section>
     </main>
   )
 }

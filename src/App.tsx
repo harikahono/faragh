@@ -5,7 +5,6 @@ import './App.css'
 import { getDeckByRefs, TOTAL_VERSES, type Verse } from './lib/quran'
 import {
   completeDeck,
-  exportProgress,
   loadProgress,
   saveProgress,
   type Progress,
@@ -73,8 +72,8 @@ function App() {
             {progress.streak} hari beruntun · {progress.totalDays} malam selesai
           </p>
           <p className="hint">Besok 10 ayat baru. Sampai jumpa.</p>
-          <button className="link" onClick={exportProgress}>
-            Simpan data (export)
+          <button className="primary" onClick={() => setView('riwayat')}>
+            Lihat riwayat
           </button>
         </section>
         <PWABadge />
