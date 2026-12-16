@@ -51,18 +51,10 @@ function App() {
     return (
       <main className="app">
         <section className="done">
-          <p className="eyebrow">Faragh</p>
           <h1>Selesai untuk malam ini</h1>
-          <div className="stats">
-            <div>
-              <strong>{progress.streak}</strong>
-              <span>hari beruntun</span>
-            </div>
-            <div>
-              <strong>{progress.totalDays}</strong>
-              <span>malam selesai</span>
-            </div>
-          </div>
+          <p className="closing">
+            {progress.streak} hari beruntun · {progress.totalDays} malam selesai
+          </p>
           <p className="hint">Besok lanjut dari ayat berikutnya. Sampai jumpa.</p>
           <button className="link" onClick={exportProgress}>
             Simpan data (export)
