@@ -11,7 +11,7 @@
 
 .masthead {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding-top: env(safe-area-inset-top);
@@ -32,7 +32,7 @@
 
 .masthead-actions {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
 }
 
@@ -45,7 +45,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
   border: none;
   background: transparent;
   color: var(--muted);
