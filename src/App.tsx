@@ -73,18 +73,23 @@ function App() {
     )
   }
 
+  const verse = deck?.[progress.done]
+
   return (
     <main className="app">
-      <header className="top">
+      <header className="masthead">
         <span className="brand">Faragh</span>
         <span className="chip">{progress.streak > 0 ? `${progress.streak} hari beruntun` : 'Mulai malam ini'}</span>
       </header>
 
-      <div className="progress" aria-label="Progres bacaan hari ini">
-        <div className="bar">
-          <div style={{ width: `${(progress.done / DECK_SIZE) * 100}%` }} />
-        </div>
-        <span>
+      <div className="folio" aria-label="Progres bacaan hari ini">
+        <span className="folio-label">Malam ini</span>
+        <ol className="tally" aria-hidden="true">
+          {Array.from({ length: DECK_SIZE }, (_, i) => (
+            <li key={i} className={i < progress.done ? 'is-done' : undefined} />
+          ))}
+        </ol>
+        <span className="folio-count">
           {progress.done}/{DECK_SIZE}
         </span>
       </div>
@@ -100,19 +105,22 @@ function App() {
 
       {!error && !deck && <section className="state">Memuat ayat…</section>}
 
-      {deck && !error && (
+      {verse && !error && (
         <>
-          <article className="verse" key={`${deck[progress.done].surah}:${deck[progress.done].ayah}`}>
-            <p className="ref">
-              {deck[progress.done].surahName} · ayat {deck[progress.done].ayah}
+          <article className="verse" key={`${verse.surah}:${verse.ayah}`}>
+            <p className="dateline">
+              {verse.surahName} · ayat {verse.ayah}
             </p>
             <p className="arabic" lang="ar" dir="rtl">
-              {deck[progress.done].arabic}
+              {verse.arabic}
             </p>
-            <p className="translation">{deck[progress.done].translation}</p>
+            <p className="translation">{verse.translation}</p>
           </article>
-          <button className="primary" onClick={advance}>
-            {progress.done + 1 < DECK_SIZE ? 'Lanjut' : 'Selesaikan 10 ayat'}
+          <button className="advance" onClick={advance}>
+            <span>{progress.done + 1 < DECK_SIZE ? 'Lanjut' : 'Selesaikan 10 ayat'}</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         </>
       )}
