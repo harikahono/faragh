@@ -19,6 +19,10 @@ export default defineConfig({
         theme_color: '#f5f0e4',
         background_color: '#f5f0e4',
         display: 'standalone',
+        screenshots: [
+          { src: 'screenshots/baca.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow' },
+          { src: 'screenshots/desktop.png', sizes: '1280x720', type: 'image/png', form_factor: 'wide' },
+        ],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

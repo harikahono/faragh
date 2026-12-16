@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import Onboarding from './Onboarding.tsx'
+import Pasang, { type PromptEvent } from './Pasang.tsx'
 import PWABadge from './PWABadge.tsx'
 import Riwayat from './Riwayat.tsx'
 import './App.css'
@@ -10,14 +12,17 @@ import {
   saveProgress,
   type Progress,
 } from './lib/progress'
+import { ANCHOR_HINT, loadPrefs, savePrefs, type Anchor } from './lib/prefs'
 
 function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress(TOTAL_VERSES))
+  const [prefs, setPrefs] = useState(() => loadPrefs())
   const [deck, setDeck] = useState<Verse[] | null>(null)
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [online, setOnline] = useState(() => navigator.onLine)
   const [view, setView] = useState<'baca' | 'riwayat'>('baca')
+  const [installPrompt, setInstallPrompt] = useState<PromptEvent | null>(null)
 
   const doneToday = progress.lastDay === progress.day
 
@@ -32,8 +37,27 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const capture = (e: Event) => {
+      e.preventDefault()
+      setInstallPrompt(e as PromptEvent)
+    }
+    window.addEventListener('beforeinstallprompt', capture)
+    return () => window.removeEventListener('beforeinstallprompt', capture)
+  }, [])
+
+  useEffect(() => {
+    const onPop = () => setView('baca')
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
     saveProgress(progress)
   }, [progress])
+
+  useEffect(() => {
+    savePrefs(prefs)
+  }, [prefs])
 
   useEffect(() => {
     if (doneToday) return
@@ -53,17 +77,36 @@ function App() {
     setProgress(advanceProgress)
   }, [deck])
 
+  const openRiwayat = useCallback(() => {
+    history.pushState({ riwayat: true }, '')
+    setView('riwayat')
+  }, [])
+
+  const closeRiwayat = useCallback(() => {
+    if (history.state?.riwayat) history.back()
+    else setView('baca')
+  }, [])
+
+  function finishOnboarding(anchor: Anchor) {
+    setPrefs((p) => ({ ...p, onboarded: true, anchor }))
+  }
+
+  if (!prefs.onboarded) {
+    return <Onboarding onDone={finishOnboarding} />
+  }
+
   if (view === 'riwayat') {
     return (
       <Riwayat
         progress={progress}
         onRestore={setProgress}
-        onBack={() => setView('baca')}
+        onBack={closeRiwayat}
       />
     )
   }
 
   if (doneToday) {
+    const hint = prefs.anchor ? ` ${ANCHOR_HINT[prefs.anchor]}` : ''
     return (
       <main className="app">
         <section className="done">
@@ -71,11 +114,20 @@ function App() {
           <p className="closing">
             {progress.streak} hari beruntun · {progress.totalDays} malam selesai
           </p>
-          <p className="hint">Besok 10 ayat baru. Sampai jumpa.</p>
-          <button className="primary" onClick={() => setView('riwayat')}>
+          <p className="hint">Besok 10 ayat baru. Sampai jumpa{hint}.</p>
+          <button className="primary" onClick={openRiwayat}>
             Lihat riwayat
           </button>
         </section>
+        {!prefs.installDismissed && (
+          <Pasang
+            prompt={installPrompt}
+            onDismiss={() => {
+              setInstallPrompt(null)
+              setPrefs((p) => ({ ...p, installDismissed: true }))
+            }}
+          />
+        )}
         <PWABadge />
       </main>
     )
@@ -92,7 +144,7 @@ function App() {
           <span className="chip">
             {progress.streak > 0 ? `${progress.streak} hari beruntun` : 'Mulai malam ini'}
           </span>
-          <button className="icon-button" onClick={() => setView('riwayat')} aria-label="Buka riwayat bacaan">
+          <button className="icon-button" onClick={openRiwayat} aria-label="Buka riwayat bacaan">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M3 4.5h14M3 10h14M3 15.5h9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
             </svg>

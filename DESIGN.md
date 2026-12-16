@@ -34,12 +34,13 @@ Ukuran: brand 1.5rem, judul selesai `clamp(1.9rem, 7vw, 2.6rem)`, Arab `clamp(2.
 
 ## Komponen
 
+- **Onboarding** — sekali, skippable: judul display, satu kalimat nilai, satu pertanyaan waktu buka (`Setelah Isya` / `Sebelum tidur` / `Pagi`) + `Lewati`. Tanpa carousel, tanpa tour UI. Anchor dipakai di hint layar selesai.
 - **Masthead** — nama di display serif, status di sans kecil, ikon riwayat (tiga aturan) dengan `aria-label`. `Offline ·` warna ochre saat tanpa koneksi.
 - **Folio** — `role="group"` berisi label malam, 10 tanda `1px` (`<ol>` tersembunyi dari AT), dan hitungan `n/10`. Tanda selesai naik jadi `3px --ochre`. Bukan progress bar.
 - **Verse** — dateline, Arab, terjemahan. Animasi masuk `420ms cubic-bezier(0.16, 1, 0.3, 1)` dengan blur + translate, di-key oleh `surah:ayah`.
 - **Advance** — tombol 100% lebar, border 1px ochre, panah SVG stroke 1.4, label berubah di ayat ke-10.
 - **State** — `role="status"` saat menyiapkan, `role="alert"` saat gagal; judul + sebab + tombol "Coba lagi" yang nyebut pemulihan.
-- **Penutup malam** — judul display, aturan pendek 48px, satu baris angka, tombol "Lihat riwayat". Tanpa kicker/eyebrow, tanpa stat-card, tanpa konfeti.
+- **Penutup malam** — judul display, aturan pendek 48px, satu baris angka, tombol "Lihat riwayat", hint "Sampai jumpa + anchor". Kartu `Pasang` (tombol install custom atau tip Share iOS, ada Tutup) di bawahnya, cuma setelah malam selesai dan sebelum di-dismiss. Tanpa kicker/eyebrow, tanpa stat-card, tanpa konfeti.
 - **Riwayat** — judul display, ringkasan `n ayat terbaca`, daftar per surah dengan `n/total` dan nomor ayat, state kosong, serta "Unduh cadangan" + "Pulihkan cadangan" (input file `.sr-only` di dalam `<label>`) + caption penjelas di bawah aturan. Tanpa kata "json" di UI.
 - **PWABadge** — toast kertas dengan radius 2px dan bayangan offset+blur.
 
